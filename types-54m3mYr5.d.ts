@@ -11,13 +11,13 @@ import { r as logger_d_exports } from "./logger-0ydsr_ar.js";
 import { r as tokens_d_exports } from "./tokens-BfLlg_6O.js";
 import { n as utils_d_exports$2 } from "./utils-CeJu_WJB.js";
 import { i as design_d_exports } from "./design-BRO4yYiV.js";
-import { t as index_d_exports$2 } from "./index-BcbC8yIa.js";
-import { t as index_d_exports$3 } from "./index-0fkbIG0B.js";
+import { t as index_d_exports$2 } from "./index-B_DvXH2r.js";
+import { t as index_d_exports$3 } from "./index-CWd08Avv.js";
 import { n as main_tabs_v2_d_exports } from "./main_tabs_v2-NT-UEEvf.js";
 import { a as index_d_exports$4 } from "./index-CXADKtBZ.js";
 import { n as renderer_d_exports } from "./renderer-DpRJxXQU.js";
 import { s as native_d_exports } from "./native-h0PRx7r9.js";
-import { t as finders_d_exports } from "./finders-1E0ZNdJk.js";
+import { t as finders_d_exports } from "./finders-R1SkHTpB.js";
 import { n as subscriptions_d_exports } from "./subscriptions-BGQgNnbm.js";
 import { t as browserify_d_exports } from "./browserify-DJ5AyWx4.js";
 import { n as gorhom_d_exports } from "./gorhom-KnPvpOlY.js";
@@ -116,7 +116,7 @@ type PluginApiModulesFinders = typeof index_d_exports$2 & {
   filters: typeof index_d_exports;
 };
 declare namespace utils_d_exports {
-  export { PluginContributor, PluginContributorLink, formatVersion, getPluginContributorName, parsePluginContributor };
+  export { PluginContributor, PluginContributorInput, PluginContributorLink, formatPluginContributor, formatVersion, getPluginContributorName, parsePluginContributor };
 }
 /** Formats plugin version for display. */
 declare const formatVersion: (version: PluginVersion) => string;
@@ -133,6 +133,21 @@ interface PluginContributorLink {
   url: string;
   label?: string;
 }
+/**
+ * Contributor as written in `manifest.json`. Preferred over the legacy `Name <DISCORD_ID> (LINK "TITLE")` string,
+ * which is still accepted.
+ */
+interface PluginContributorInput {
+  name: string;
+  /** Discord user ID. */
+  id?: string;
+  links?: {
+    url: string;
+    title?: string;
+  }[];
+}
+/** Formats a contributor into the `Name <DISCORD_ID> (LINK "TITLE")` string form. Legacy strings pass through. */
+declare function formatPluginContributor(contributor: PluginContributorInput | string): string;
 /**
  * Parses a contributor string, such as {@link PluginManifest.author}.
  *
@@ -348,4 +363,4 @@ declare module '@valenced/modules/native' {
   }
 }
 //#endregion
-export { formatVersion as C, PluginContributorLink as S, parsePluginContributor as T, PreInitPluginApi as _, PluginApiExtensionsOptions as a, UnscopedPreInitPluginApi as b, PluginCleanupApi as c, PluginLifecycles as d, PluginManifest as f, PluginVersion as g, PluginSettingsComponent as h, PluginApiDecorator as i, PluginDecorateApi as l, PluginOptionsFactory as m, Plugin as n, PluginApiInLifecycleMap as o, PluginOptions as p, PluginApi as r, PluginCleanup as s, InitPluginApi as t, PluginDependencyConstraint as u, UnscopedInitPluginApi as v, getPluginContributorName as w, PluginContributor as x, UnscopedPluginApi as y };
+export { PluginContributorLink as C, parsePluginContributor as D, getPluginContributorName as E, PluginContributorInput as S, formatVersion as T, PreInitPluginApi as _, PluginApiExtensionsOptions as a, UnscopedPreInitPluginApi as b, PluginCleanupApi as c, PluginLifecycles as d, PluginManifest as f, PluginVersion as g, PluginSettingsComponent as h, PluginApiDecorator as i, PluginDecorateApi as l, PluginOptionsFactory as m, Plugin as n, PluginApiInLifecycleMap as o, PluginOptions as p, PluginApi as r, PluginCleanup as s, InitPluginApi as t, PluginDependencyConstraint as u, UnscopedInitPluginApi as v, formatPluginContributor as w, PluginContributor as x, UnscopedPluginApi as y };

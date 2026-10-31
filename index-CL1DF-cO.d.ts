@@ -1,5 +1,5 @@
 import { G as DiscordModules } from "./types-DEG71kQs.js";
-import { a as PluginApiExtensionsOptions, b as UnscopedPreInitPluginApi, f as PluginManifest, g as PluginVersion, m as PluginOptionsFactory, n as Plugin, p as PluginOptions, s as PluginCleanup, v as UnscopedInitPluginApi, y as UnscopedPluginApi } from "./types-DFEAl8CS.js";
+import { S as PluginContributorInput, a as PluginApiExtensionsOptions, b as UnscopedPreInitPluginApi, f as PluginManifest, g as PluginVersion, m as PluginOptionsFactory, n as Plugin, p as PluginOptions, s as PluginCleanup, v as UnscopedInitPluginApi, y as UnscopedPluginApi } from "./types-54m3mYr5.js";
 import { i as MethodResult, n as MethodArgs, r as MethodName } from "./index-Cy23VD1B.js";
 declare namespace index_d_exports$1 {
   export { guardIndexInitialized, pUnscopedApi, spreadDescriptors };
@@ -105,7 +105,10 @@ declare class PluginSystemError extends PluginError {
 //#endregion
 //#region lib/plugins/src/_internal/types.d.ts
 type AnyPlugin = Plugin<any, any>;
-type InternalPluginManifest = Omit<PluginManifest, 'version' | 'format' | 'dependencies'> & Partial<Pick<PluginManifest, 'format' | 'dependencies'>> & {
+type InternalPluginManifest = Omit<PluginManifest, 'version' | 'format' | 'dependencies' | 'author' | 'contributors'> & Partial<Pick<PluginManifest, 'format' | 'dependencies'>> & {
+  /** Contributor object, or legacy string. Normalized to the string form. */
+  author: PluginContributorInput | string;
+  contributors?: (PluginContributorInput | string)[];
   /**
    * Plugin version. Defaults to the bundle version.
    * Only stubs (see {@link InternalPluginManifestExtras.defaultSource}) may set it in `manifest.json`, as a string like `1.0.0`.

@@ -1,6 +1,6 @@
 import { G as DiscordModules, I as Filter, R as FilterGenerator, X as FilterScopes } from "./types-DEG71kQs.js";
 import { n as onAnyFluxEventDispatched, r as onFluxEventDispatched, t as FluxEventDispatchPatch } from "./dispatcher-Dw25tcId.js";
-import { u as WaitForModulesUnsubscribeFunction } from "./index-BcbC8yIa.js";
+import { u as WaitForModulesUnsubscribeFunction } from "./index-B_DvXH2r.js";
 //#region lib/discord/src/flux/stores.d.ts
 /**
  * A proxy that allows you to access Flux stores by their name, including uninitialized stores.
